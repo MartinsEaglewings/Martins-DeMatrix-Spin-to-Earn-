@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martins DeMatrix LTD</title>
+    <!-- Official Monetag Meta Verification -->
+    <meta name="monetag" content="81a9664dfb58cb6d15cabc7f54bfe5b2">
+    <!-- FontAwesome Vector Icons for Customer Support -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            /* Ultra-Vibrant Luxurious 3D Red and Green Theme */
+            --bg-main: radial-gradient(circle at center, #4a000b 0%, #003610 100%);
+            --bg-card: linear-gradient(135deg, #cc001b 0%, #008a2e 100%);
+            --gold-3d: linear-gradient(135deg, #ffe066 0%, #f5af19 40%, #e65c00 70%, #fff4b8 100%);
+            --gold-border: #ffd700;
+            --text-light: #ffffff;
+            --text-muted: #f0f0f0;
+            
+            /* High-End Heavy 3D Shadows */
+            --box-shadow-3d: 0 20px 45px rgba(0,0,0,0.8), 
+                             inset 0 5px 8px rgba(255,255,255,0.5), 
+                             inset 0 -6px 14px rgba(0,0,0,0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 60px; /* Space for support panel */
+        }
+
+        .hidden { display: none !important; }
+
+        /* Premium 3D Container Layout */
+        .screen-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 25px;
+            background: var(--bg-card);
+            border-radius: 30px;
+            box-shadow: var(--box-shadow-3d);
+            border: 6px solid var(--gold-border);
+            text-align: center;
+            position: relative;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+            background: var(--gold-3d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.9));
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            color: #ffd700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid var(--gold-border);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            outline: none;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.9);
+        }
+
+        /* Luxury 3D Pressed Buttons */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.05s ease;
+            margin-top: 12px;
+        }
+
+        .btn-gold {
+            background: var(--gold-3d);
+            color: #200003;
+            box-shadow: 0 6px 0 #943a00, 0 10px 20px rgba(0,0,0,0.6);
+        }
+        .btn-gold:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #943a00, 0 4px 8px rgba(0,0,0,0.6);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ff0022, #9e000d);
+            color: white;
+            box-shadow: 0 6px 0 #540006, 0 10px 20px rgba(0,0,0,0.6);
+            border: 2px solid var(--gold-border);
+        }
+        .btn-red:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #540006, 0 4px 8px rgba(0,0,0,0.6);
+        }
+
+        .balance-card {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 22px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 3px solid var(--gold-border);
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.9);
+        }
+
+        /* 3D Wheel Architecture */
+        .wheel-box {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 25px auto;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 28px solid #ffffff;
+            z-index: 10;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.7));
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid var(--gold-border);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+        }
+
+        /* Premium Modal Overlays */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #db001d, #009c34);
+            width: 90%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.2s ease;
+            border: 5px solid var(--gold-border);
+            box-shadow: var(--box-shadow-3d);
+        }
+
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-body { font-size: 18px; margin-bottom: 22px; line-height: 1.5; font-weight: bold; text-shadow: 1px 2px 3px rgba(0,0,0,0.5); }
+
+        .timer-display {
+            font-size: 15px;
+            font-weight: bold;
+            color: #00ff66;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        /* Luxury Customer Support Panel Styles */
+        .support-panel {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 3px dashed rgba(212, 175, 55, 0.4);
+        }
+
+        .support-title {
+            font-size: 13px;
+            color: #ffd700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .support-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            border: 3px solid var(--gold-border);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.4);
+            transition: transform 0.1s ease;
+        }
+
+        .support-link:active {
+            transform: scale(0.9);
+        }
+
+        .support-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .support-email {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN APP DASHBOARD -->
+    <div id="appDashboard" class="screen-container">
+        <h2>Martins DeMatrix LTD</h2>
+
+        <div class="balance-card">
+            <div style="font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Your Balance</div>
+            <div style="font-size: 44px; font-weight: 900; background: var(--gold-3d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.7)); margin-top: 5px;"><span id="balanceDisplay">0</span> MST</div>
+        </div>
+
+        <!-- Wheel -->
+        <div class="wheel-box">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="500" height="500"></canvas>
+        </div>
+
+        <div style="margin-bottom: 15px; font-size: 16px; font-weight: bold;">
+            Daily Spins Left: <span id="spinsDisplay" style="color: #fff; background: rgba(0,0,0,0.5); padding: 3px 14px; border-radius: 10px; border: 2px solid var(--gold-border);">7</span>
+        </div>
+
+        <!-- Ad-Free Spin Button -->
+        <button id="spinBtn" class="btn btn-gold" onclick="spinWheel()">Spin Wheel</button>
+        
+        <!-- Ad-Protected Buttons -->
+        <button id="dailyBtn" class="btn btn-red" onclick="triggerDailyClaim()">Claim Daily Bonus</button>
+        <div id="dailyTimer" class="timer-display hidden">Next Claim In: --:--:--</div>
+
+        <button class="btn btn-gold" style="margin-top: 25px; background: linear-gradient(135deg, #00ff66, #005c1e); color: white; border: 2px solid var(--gold-border);" onclick="openWithdrawPortal()">Open Withdrawal Portal</button>
+
+        <!-- Customer Service Integration -->
+        <div class="support-panel">
+            <div class="support-title">Customer Service Support</div>
+            <div class="support-buttons">
+                <!-- WhatsApp API Protocol Integration -->
+                <a href="https://wa.me/2349068053574?text=Hello%20Martins%20DeMatrix%20Support,%20I%20need%20assistance." target="_blank" class="support-link support-whatsapp" title="Chat on WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <!-- Native Email Client Protocol Integration -->
+                <a href="mailto:albertgmartins17@gmail.com?subject=Martins%20DeMatrix%20Support%20Request" class="support-link support-email" title="Email Support">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WITHDRAWAL PORTAL -->
+    <div id="withdrawPortal" class="screen-container hidden">
+        <h2>Withdraw Funds</h2>
+        <div class="balance-card">
+            <div style="font-size: 14px; color: var(--text-muted);">Available for Cashout</div>
+            <div style="font-size: 34px; background: var(--gold-3d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900;"><span id="withdrawBalanceDisplay">0</span> MST</div>
+        </div>
+
+        <div class="input-group">
+            <label>Payment Method / Bank Details</label>
+            <input type="text" id="withdrawDetails" placeholder="Account details or wallet address">
+        </div>
+        <div class="input-group">
+            <label>Withdraw Amount (MST)</label>
+            <input type="number" id="withdrawAmount" placeholder="Enter amount to deduct">
+        </div>
+
+        <button class="btn btn-gold" onclick="processWithdrawal()">Submit Withdrawal Request</button>
+        <button class="btn btn-red" onclick="closeWithdrawPortal()">Back to Dashboard</button>
+    </div>
+
+    <!-- POPUP SCREEN MODAL -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle" style="font-size: 26px; font-weight: 900; margin-bottom: 15px; background: var(--gold-3d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(1px 2px 2px #000);">Status</div>
+            <div class="modal-body" id="modalBody">Processing...</div>
+            <div id="modalActions">
+                <button class="btn btn-gold" onclick="closeModal()">Claim</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MONETAG_DIRECT_LINK = "https://omg10.com/4/11268369";
+
+        let appState = JSON.parse(localStorage.getItem('dematrix_local_state')) || {
+            balance: 0,
+            lastClaimTime: 0,
+            spinsRemaining: 7,
+            lastSpinResetTime: Date.now()
+        };
+
+        const sectors = ["17MST", "15MST", "10MST", "0MST", "30MST", "0MST", "5MST", "10MST"];
+        const sectorColors = ["#e6001a", "#00992c", "#e6001a", "#00992c", "#e6001a", "#00992c", "#f5af19", "#00992c"];
+        const sectorTextColors = ["#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#000000", "#ffffff"];
+        
+        let isSpinning = false;
+        let finalLandedValue = 0;
+
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWheelStatic(0);
+            verifyDailySpinCycles();
+            updateInterfaceUI();
+            
+            setInterval(() => {
+                monitorDailyBonusTimers();
+                verifyDailySpinCycles();
+            }, 1000);
+        });
+
+        function executeAdRedirect() {
+            try {
+                window.open(MONETAG_DIRECT_LINK, '_blank'); 
+            } catch(e) {
+                console.error("Ad block prevented smooth popup.", e);
+            }
+        }
+
+        function updateInterfaceUI() {
+            document.getElementById('balanceDisplay').innerText = appState.balance;
+            document.getElementById('withdrawBalanceDisplay').innerText = appState.balance;
+            document.getElementById('spinsDisplay').innerText = appState.spinsRemaining;
+        }
+
+        function saveAppState() {
+            localStorage.setItem('dematrix_local_state', JSON.stringify(appState));
+        }
+
+        function verifyDailySpinCycles() {
+            const now = Date.now();
+            const lastReset = appState.lastSpinResetTime || 0;
+            if (now - lastReset >= 24 * 60 * 60 * 1000) {
+                appState.spinsRemaining = 7;
+                appState.lastSpinResetTime = now;
+                saveAppState();
+                updateInterfaceUI();
+            }
+        }
+
+        function renderWheelStatic(currentAngle) {
+            const totalSegments = sectors.length;
+            const segmentArc = (2 * Math.PI) / totalSegments;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(250, 250);
+            ctx.rotate(currentAngle);
+
+            for (let i = 0; i < totalSegments; i++) {
+                const startAngle = i * segmentArc;
+                const endAngle = startAngle + segmentArc;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, 235, startAngle, endAngle);
+                ctx.fillStyle = sectorColors[i];
+                ctx.fill();
+                
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = '#ffd700';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.fillStyle = sectorTextColors[i];
+                ctx.font = "900 24px Arial";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.rotate(startAngle + segmentArc / 2);
+                ctx.fillText(sectors[i], 210, 0);
+                ctx.restore();
+            }
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(250, 250, 40, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#ffd700';
+            ctx.stroke();
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            if (appState.spinsRemaining <= 0) {
+                showModalPopup("Unavailable", "Your 7 daily spin allotment is fully used. Resets every 24 hours.");
+                return;
+            }
+
+            isSpinning = true;
+            appState.spinsRemaining--;
+            saveAppState();
+            updateInterfaceUI();
+            document.getElementById('spinBtn').disabled = true;
+
+            const sectorCount = sectors.length;
+            const chosenSectorIndex = Math.floor(Math.random() * sectorCount);
+            
+            const arcLength = (2 * Math.PI) / sectorCount;
+            const stopAngleValue = (2 * Math.PI) - (chosenSectorIndex * arcLength) - (arcLength / 2);
+            const totalSpinAngle = stopAngleValue + ((Math.floor(Math.random() * 4) + 6) * 2 * Math.PI) - (Math.PI / 2);
+
+            const executionPeriod = 4000;
+            const indexTimestamp = performance.now();
+
+            function handleFrameAnimation(frameTime) {
+                const durationElapsed = frameTime - indexTimestamp;
+                const progression = Math.min(durationElapsed / executionPeriod, 1);
+                const smoothEasedFactor = 1 - Math.pow(1 - progression, 4);
+                const frameAngle = smoothEasedFactor * totalSpinAngle;
+
+                renderWheelStatic(frameAngle);
+
+                if (progression < 1) {
+                    requestAnimationFrame(handleFrameAnimation);
+                } else {
+                    isSpinning = false;
+                    document.getElementById('spinBtn').disabled = false;
+                    
+                    const parsedValue = parseInt(sectors[chosenSectorIndex]);
+                    finalLandedValue = parsedValue;
+                    
+                    appState.balance += parsedValue;
+                    saveAppState();
+                    updateInterfaceUI();
+
+                    triggerLandedPrizePopup(sectors[chosenSectorIndex], parsedValue);
+                }
+            }
+            requestAnimationFrame(handleFrameAnimation);
+        }
+
+        function triggerDailyClaim() {
+            const currentTime = Date.now();
+            const unlockWindow = appState.lastClaimTime + (24 * 60 * 60 * 1000);
+
+            if (currentTime < unlockWindow) return;
+
+            executeAdRedirect(); 
+
+            appState.balance += 25; 
+            appState.lastClaimTime = currentTime;
+            saveAppState();
+            updateInterfaceUI();
+            monitorDailyBonusTimers();
+
+            showModalPopup("Claim Complete", "Successfully added a 25 MST bonus onto your balance.");
+        }
+
+        function monitorDailyBonusTimers() {
+            const timeNow = Date.now();
+            const historicalAnchor = appState.lastClaimTime || 0;
+            const cooldownSpan = 24 * 60 * 60 * 1000;
+            const dynamicDifference = (historicalAnchor + cooldownSpan) - timeNow;
+
+            const dailyBtn = document.getElementById('dailyBtn');
+            const visualTimerElement = document.getElementById('dailyTimer');
+
+            if (dynamicDifference > 0) {
+                dailyBtn.disabled = true;
+                dailyBtn.style.opacity = "0.4";
+                visualTimerElement.classList.remove('hidden');
+                
+                const hr = Math.floor(dynamicDifference / (1000 * 60 * 60));
+                const min = Math.floor((dynamicDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const sec = Math.floor((dynamicDifference % (1000 * 60)) / 1000);
+                
+                visualTimerElement.innerText = `Next Claim In: ${hr.toString().padStart(2, '0')}:${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+            } else {
+                dailyBtn.disabled = false;
+                dailyBtn.style.opacity = "1";
+                visualTimerElement.classList.add('hidden');
+            }
+        }
+
+        function triggerLandedPrizePopup(labelString, scoreInteger) {
+            document.getElementById('modalTitle').innerText = "Spin Result";
+            document.getElementById('modalBody').innerText = `The wheel landed on: ${labelString}!`;
+            
+            let elementsBlock = '';
+            if (scoreInteger > 0) {
+                elementsBlock += `<button class="btn btn-gold" style="margin-bottom:12px;" onclick="initiateDoubleValueSequence()">Claim 2X with Ad</button>`;
+            }
+            elementsBlock += `<button class="btn btn-red" onclick="closeModal()">Claim</button>`;
+            
+            document.getElementById('modalActions').innerHTML = elementsBlock;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function initiateDoubleValueSequence() {
+            closeModal();
+            executeAdRedirect(); 
+            
+            if (finalLandedValue > 0) {
+                appState.balance += finalLandedValue; 
+                saveAppState();
+                updateInterfaceUI();
+                showModalPopup("Success", `Double Multiplier Applied! Extra ${finalLandedValue} MST added to balance.`);
+            }
+        }
+
+        function openWithdrawPortal() {
+            document.getElementById('appDashboard').classList.add('hidden');
+            document.getElementById('withdrawPortal').classList.remove('hidden');
+            updateInterfaceUI();
+        }
+
+        function closeWithdrawPortal() {
+            document.getElementById('withdrawPortal').classList.add('hidden');
+            document.getElementById('appDashboard').classList.remove('hidden');
+        }
+
+        function processWithdrawal() {
+            const targetDetails = document.getElementById('withdrawDetails').value.trim();
+            const requestedAmount = parseInt(document.getElementById('withdrawAmount').value);
+
+            if (!targetDetails || isNaN(requestedAmount) || requestedAmount <= 0) {
+                showModalPopup("Error", "Please input valid account details and a proper withdrawal amount.");
+                return;
+            }
+
+            if (appState.balance < requestedAmount) {
+                showModalPopup("Declined", `Insufficient funds. Your wallet contains only ${appState.balance} MST.`);
+                return;
+            }
+
+            executeAdRedirect(); 
+
+            appState.balance -= requestedAmount;
+            saveAppState();
+            updateInterfaceUI();
+
+            document.getElementById('withdrawDetails').value = "";
+            document.getElementById('withdrawAmount').value = "";
+
+            showModalPopup("Processing Request", `Your cashout request for ${requestedAmount} MST is submitted! Funds were immediately deducted from your live balance.`);
+        }
+
+        function showModalPopup(heading, messaging) {
+            document.getElementById('modalTitle').innerText = heading;
+            document.getElementById('modalBody').innerText = messaging;
+            document.getElementById('modalActions').innerHTML = `<button class="btn btn-gold" onclick="closeModal()">Claim</button>`;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
